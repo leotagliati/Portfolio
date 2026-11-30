@@ -10,7 +10,7 @@ function ProjectsSection() {
                     {projects.map((p) => (
                         <Link key={p.id} to={`/${p.id}`}
                             className="group flex flex-col bg-night-card border border-night-line rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-lilac motion-reduce:transition-none">
-                            <img src={`img/${p.id}-coverImage.png`} alt="" className="w-full aspect-video object-cover [image-rendering:pixelated]" />
+                            <img src={p.cover ?? `img/${p.id}-coverImage.png`} alt="" className="w-full aspect-video object-cover [image-rendering:pixelated]" />
                             <div className="flex flex-col flex-1 gap-2.5 px-[22px] pt-5 pb-6">
                                 <h3 className="font-pixelify text-2xl text-ink">{p.title}</h3>
                                 <span className="text-sm font-semibold text-moon">{p.role}</span>

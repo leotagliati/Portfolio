@@ -61,11 +61,11 @@ function Media({ project }) {
 
 function TeamMember({ name, id }) {
     return (
-        <li className="flex flex-col items-center gap-2 w-20">
+        <li className="flex flex-col items-center gap-2 w-24">
             <img src={`img/UsersIcons/${id}-icon.png`} alt=""
                 onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "img/UsersIcons/default-user-icon.png"; }}
                 className="w-16 h-16 rounded-full object-cover border-2 border-lilac bg-night" />
-            <span className="text-sm text-ink text-center">{name.split(" ")[0]}</span>
+            <span className="text-sm text-ink text-center">{name}</span>
         </li>
     );
 }
@@ -114,6 +114,8 @@ function ProjectPage() {
                                         <img src={project.studio.logo} alt="" className="w-14 h-14 object-contain" />
                                         <p className="text-mute">Desenvolvido por <strong className="block text-ink">{project.studio.name}</strong></p>
                                     </div>
+                                ) : project.credit ? (
+                                    <p className="text-mute mb-6">{project.credit}</p>
                                 ) : (
                                     <p className="text-mute mb-6">Desenvolvido por <strong className="text-ink">mim</strong>, do começo ao fim.</p>
                                 )}
@@ -131,8 +133,8 @@ function ProjectPage() {
                         <div className="max-w-6xl mx-auto">
                             <h2 id="h-gallery" className="section-title">Galeria</h2>
                             <div className="grid gap-6 md:grid-cols-2">
-                                {project.gallery.map((src) => (
-                                    <img key={src} src={src} alt="" className={`w-full rounded-2xl border border-night-line [image-rendering:pixelated] ${project.gallery.length === 1 ? "md:col-span-2" : ""}`} />
+                                {project.gallery.map((src, i) => (
+                                    <img key={src} src={src} alt="" className={`w-full rounded-2xl border border-night-line [image-rendering:pixelated] ${i === 0 && project.gallery.length % 2 === 1 ? "md:col-span-2" : ""}`} />
                                 ))}
                             </div>
                         </div>
