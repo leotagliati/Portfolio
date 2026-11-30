@@ -23,10 +23,10 @@ function SkillsSection() {
                 <h2 id="h-stack" className="section-title">O que eu faço</h2>
                 <div className="mt-2 grid gap-5 lg:grid-cols-3">
                     {skills.map((s) => (
-                        <article key={s.title} className="bg-night-card border border-night-line rounded-2xl p-6">
+                        <article key={s.title} className="flex flex-col bg-night-card border border-night-line rounded-2xl p-6">
                             <h3 className="font-pixelify text-[22px] text-moon mb-2">{s.title}</h3>
                             <p className="text-mute mb-4">{s.text}</p>
-                            <ul className="flex flex-wrap gap-1.5">
+                            <ul className="mt-auto flex flex-wrap gap-1.5">
                                 {s.tags.map((t) => <li key={t} className="chip">{t}</li>)}
                             </ul>
                         </article>
