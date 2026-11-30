@@ -36,7 +36,7 @@ function Project2Page() {
             </div>
             <div className="w-full h-full relative z-1">
                 <MenuBar></MenuBar>
-                <ProjectTitle id="fantasy-char-creator"></ProjectTitle>
+                <ProjectTitle id="fantasy-char-creator" title="Medieval Character Creator"></ProjectTitle>
 
 
                 {/* Page Description */}

@@ -33,10 +33,9 @@ function Project3Page() {
     return (
         <>
 
-            <img id="background" src="img/website-portfolio-background.png" alt="" ref={background} className="w-full absolute z-0" />
             <div className="w-full h-full relative z-1">
                 <MenuBar></MenuBar>
-                <ProjectTitle id="website-portfolio" ></ProjectTitle>
+                <ProjectTitle id="website-portfolio" title="Website Portfolio"></ProjectTitle>
 
 
                 {/* Page Description */}
@@ -75,7 +74,7 @@ function Project3Page() {
 
 
                     <div className="p-8 flex flex-wrap justify-center items-center">
-                        <img src="img/website-portfolio-image1.png" alt="" className="lg:h-2/3" />
+                        <img src="img/website-portfolio-coverImage.png" alt="" className="lg:h-2/3" />
                         <TeamMembers members={membersList}></TeamMembers>
 
                     </div>

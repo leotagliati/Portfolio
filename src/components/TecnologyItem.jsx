@@ -6,7 +6,7 @@ function TecnologyItem({ title, imgNames, description }) {
             <div className="relative">
                 <div className="grid grid-cols-3 gap-3 w-48">
                     {imgNames.map((imgName, index) => (
-                        <img key={index} src={path+imgName+"-icon.png"} alt={`Image ${index}`} className="" />
+                        <img key={index} src={path+imgName+"-icon.png"} alt={imgName} className="" />
                     ))}
                 </div>
                 <div className="  w-full h-32  left-0 bottom-0 right-0">

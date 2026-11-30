@@ -1,9 +1,7 @@
 function Footer() {
-    let actualYear =  Date().getFullYear
+    const actualYear = new Date().getFullYear();
     return (
-        <>
-            <p className="font-pixelify text-cream-leo">&copy; {actualYear} My portfolio</p>
-        </>
+        <p className="font-pixelify text-cream-leo">&copy; {actualYear} Meu portfólio</p>
     );
 }
 export default Footer

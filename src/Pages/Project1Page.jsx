@@ -35,10 +35,10 @@ function Project1Page() {
     return (
         <>
 
-            <img id="background" src="img/sword-of-obsessia-background.png" alt="" ref={background} className="w-full absolute z-0" />
+            <img id="background" src="img/sword-of-obsessia-background.PNG" alt="" ref={background} className="w-full absolute z-0" />
             <div className="w-full h-full relative z-1">
                 <MenuBar></MenuBar>
-                <ProjectTitle id="sword-of-obsessia" studioId="pluma-studios"></ProjectTitle>
+                <ProjectTitle id="sword-of-obsessia" studioId="pluma-studios" title="Sword of Obsessia"></ProjectTitle>
 
 
                 {/* Page Description */}
@@ -88,7 +88,7 @@ function Project1Page() {
                 </div>
             </div>
             <div className="p-4 bg-dark-purple-leo w-full relative z-2">
-                <ImageGallery></ImageGallery>
+                <ImageGallery images={["img/sword-of-obsessia-image1.png"]}></ImageGallery>
                 <Footer></Footer>
             </div>
 
