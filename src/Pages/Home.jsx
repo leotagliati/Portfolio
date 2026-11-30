@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import About from "../components/About";
-import ContactList from "../components/ContactList";
 import Footer from "../components/Footer";
-import Intro from "../components/Intro";
-import Parallax from "../components/Parallax";
-import ProjectGallery from "../components/ProjectGallery";
-import WhatIDo from "../components/WhatIDo";
+import HomeNav from "../components/home/HomeNav";
+import Hero from "../components/home/Hero";
+import AboutSection from "../components/home/AboutSection";
+import SkillsSection from "../components/home/SkillsSection";
+import ProjectsSection from "../components/home/ProjectsSection";
+import ContactSection from "../components/home/ContactSection";
+import scrollToSection from "../components/home/scrollToSection";
 
 function Home() {
     const location = useLocation();
@@ -14,33 +15,22 @@ function Home() {
     useEffect(() => {
         const target = location.state?.scrollTo;
         if (!target) return;
-        const timer = setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth" }), 300);
+        const timer = setTimeout(() => scrollToSection(target), 300);
         return () => clearTimeout(timer);
     }, [location]);
 
     return (
-        <>
-            <div className="relative">
-                <div className="absolute inset-0 z-0">
-                    <Parallax></Parallax>
-                </div>
-
-                <div className="h-full bg-mountain-purple ">
-
-                    <div className=' h-full relative z-10'>
-                        <ContactList></ContactList>
-                        <Intro></Intro>
-                        <div className="px-12 bg-mountain-purple">
-                            <About></About>
-                            <WhatIDo></WhatIDo>
-                            <ProjectGallery></ProjectGallery>
-                            <Footer></Footer>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </>
+        <div className="bg-night text-ink font-inter leading-relaxed">
+            <HomeNav />
+            <Hero />
+            <main>
+                <AboutSection />
+                <SkillsSection />
+                <ProjectsSection />
+                <ContactSection />
+            </main>
+            <Footer />
+        </div>
     );
 }
 export default Home;

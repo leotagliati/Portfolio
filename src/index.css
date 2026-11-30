@@ -1,3 +1,46 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ffe9b8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .band {
+    padding: clamp(48px, 7vw, 96px) max(5vw, 16px);
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 min-h-[44px] px-[18px] py-2.5 rounded-[10px] font-semibold border-2 border-moon bg-moon text-[#2a1650] hover:brightness-110 transition;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-moon;
+  }
+
+  .section-title {
+    @apply font-pixelify text-moon leading-tight mb-4;
+    font-size: clamp(32px, 4.4vw, 44px);
+  }
+
+  .chip {
+    @apply text-[13px] font-medium px-2.5 py-1 rounded-full border border-night-line whitespace-nowrap;
+    background: rgba(155, 110, 224, .18);
+  }
+}

@@ -23,7 +23,16 @@ export default {
         'dark-gray-navy': '#31304D',
         'gray-navy': '#2a2942',
         'light-gray-navy': '#B6BBC4',
-        'clay-navy': '#F0ECE5'
+        'clay-navy': '#F0ECE5',
+
+        'night': '#1b0f33',
+        'night-2': '#24154a',
+        'night-card': '#2e1c5c',
+        'night-line': '#4a3388',
+        'ink': '#f3ecff',
+        'mute': '#c3b4e6',
+        'lilac': '#9b6ee0',
+        'moon': '#ffe9b8',
 
 
       },
