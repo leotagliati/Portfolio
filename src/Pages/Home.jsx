@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Footer from "../components/Footer";
-import HomeNav from "../components/home/HomeNav";
+import SiteNav from "../components/SiteNav";
 import Hero from "../components/home/Hero";
 import AboutSection from "../components/home/AboutSection";
 import SkillsSection from "../components/home/SkillsSection";
@@ -14,14 +14,17 @@ function Home() {
 
     useEffect(() => {
         const target = location.state?.scrollTo;
-        if (!target) return;
+        if (!target) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            return;
+        }
         const timer = setTimeout(() => scrollToSection(target), 300);
         return () => clearTimeout(timer);
     }, [location]);
 
     return (
         <div className="bg-night text-ink font-inter leading-relaxed">
-            <HomeNav />
+            <SiteNav />
             <Hero />
             <main>
                 <AboutSection />

@@ -1,28 +1,5 @@
 import { Link } from "react-router-dom";
-
-const projects = [
-    {
-        id: "sword-of-obsessia",
-        title: "Sword of Obsessia",
-        role: "Líder de equipe e gameplay · Pluma Studios",
-        text: "Jogo de masmorra sobre um cavaleiro com uma espada amaldiçoada, onde dados decidem o destino. Fiz o combate, buffs e debuffs, a masmorra e coordenei a equipe de 4 pessoas.",
-        tags: ["Unity", "C#", "Pixel art", "Equipe de 4"],
-    },
-    {
-        id: "fantasy-char-creator",
-        title: "Medieval Character Creator",
-        role: "Projeto solo",
-        text: "Criador de personagens com visualização em tempo real: aparência, classe e vestimentas mudam na hora. Cliente-servidor com banco MySQL.",
-        tags: ["Cliente-servidor", "MySQL", "UI"],
-    },
-    {
-        id: "website-portfolio",
-        title: "Website Portfolio",
-        role: "Projeto solo",
-        text: "Este site: React com Tailwind, parallax em camadas e páginas de projeto para cada trabalho.",
-        tags: ["React", "Tailwind CSS", "Vite"],
-    },
-];
+import projects from "../../data/projects";
 
 function ProjectsSection() {
     return (
@@ -37,7 +14,7 @@ function ProjectsSection() {
                             <div className="flex flex-col flex-1 gap-2.5 px-[22px] pt-5 pb-6">
                                 <h3 className="font-pixelify text-2xl text-ink">{p.title}</h3>
                                 <span className="text-sm font-semibold text-moon">{p.role}</span>
-                                <p className="text-mute">{p.text}</p>
+                                <p className="text-mute">{p.summary}</p>
                                 <ul className="flex flex-wrap gap-1.5">
                                     {p.tags.map((t) => <li key={t} className="chip text-ink">{t}</li>)}
                                 </ul>
