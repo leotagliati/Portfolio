@@ -41,6 +41,15 @@ function ProjectHero({ project }) {
                 <ul className="mt-4 flex flex-wrap justify-center gap-1.5">
                     {project.tags.map((t) => <li key={t} className="chip text-ink">{t}</li>)}
                 </ul>
+                {project.links?.length > 0 && (
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
+                        {project.links.map((l, i) => (
+                            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn" : "btn btn-ghost"}>
+                                {l.label} ↗
+                            </a>
+                        ))}
+                    </div>
+                )}
             </div>
         </header>
     );
